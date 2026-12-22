@@ -5,3 +5,4 @@ pillow
 pypdf
 python-dotenv
 weasyprint
+python-barcode

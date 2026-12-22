@@ -14,6 +14,7 @@ from database import (
     update_application_approval,
 )
 from utils import (
+    create_barcode_base64,
     generate_clearance_doc_id,
     generate_envelope_id,
     generate_doc_id,
@@ -446,6 +447,7 @@ def certificate(envelope_id):
         return "Document not found or not yet approved.", 404
 
     qr_url = request.host_url.rstrip('/') + f"/public/application-verify?key={record['file_sha256']}&id={envelope_id}"
+    bar_code = create_barcode_base64(record['doc_id'])
     qr_code = create_qr_base64(qr_url)
     verify_url = request.host_url.rstrip('/') + f"/info/pdf/form/{record['envelope_id']}"
     upload_folder = current_app.config['UPLOAD_FOLDER']
@@ -467,6 +469,7 @@ def certificate(envelope_id):
         'certificate.html',
         app=record,
         qr_code=qr_code,
+        bar_code=bar_code,
         verify_url=verify_url,
         police_clearance_file=police_clearance_file,
         passport_scan=passport_scan,

@@ -66,5 +66,8 @@ select:focus {
     margin: 0 !important;
     border: none !important;
     page-break-after: always;
+    font-family:
+      Fira Sans,
+      sans-serif;
   }
 }

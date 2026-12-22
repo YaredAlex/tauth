@@ -9,13 +9,16 @@ from io import BytesIO
 import qrcode
 import pymupdf  # PyMuPDF
 from datetime import datetime
+import barcode
+from barcode.writer import ImageWriter
+
 
 def generate_envelope_id():
     return uuid.uuid4().hex[:24]
 
 
 def generate_doc_id():
-    return ''.join(random.choices(string.ascii_uppercase, k=2)) + random.choice(string.ascii_uppercase + string.digits)
+    return ''.join(random.choices(string.ascii_uppercase, k=3)) + random.choice(string.ascii_uppercase + string.digits)
 
 
 def generate_clearance_doc_id(include_prefix=True):
@@ -58,6 +61,28 @@ def create_qr_base64(url):
     img = qr.make_image(fill_color="black", back_color="white")
     buffered = BytesIO()
     img.save(buffered, format="PNG")
+    return base64.b64encode(buffered.getvalue()).decode("utf-8")
+
+
+def create_barcode_base64(doc_id):
+    code128 = barcode.get_barcode_class("code128")
+    bc = code128(str(doc_id).strip(), writer=ImageWriter())
+
+    options = {
+        "module_width": 0.4,    # Bar thickness (mm)
+        "module_height": 9.0,   # Shorter bar height (~3.5:1 width-to-height ratio for 4-char IDs)
+        "quiet_zone": 2.5,      # Left/right white margin (mm), similar to border=2
+        "font_size": 10,        # Human-readable label size (pt)
+        "font_weight":200,        
+        "text_distance": 4.0,   # Tight gap between bars and text (mm)
+        "background": "white",
+        "foreground": "black",
+        "write_text": True,
+        "dpi": 100,
+    }
+
+    buffered = BytesIO()
+    bc.write(buffered, options=options)
     return base64.b64encode(buffered.getvalue()).decode("utf-8")
 
 def file_to_image_data_uri(filename, upload_folder, convert_pdf=True):
