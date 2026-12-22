@@ -167,9 +167,7 @@
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          font-family:
-            Fira Sans,
-            sans-serif;
+          font-family: &quot;Times New Roman&quot;, Times, serif;
           color: black;
           line-height: 1.5;
         "
@@ -230,7 +228,7 @@
               style="
                 margin: 0;
                 font-size: 34px;
-                letter-spacing: -0.7px;
+                letter-spacing: -0.3px;
                 color: black;
                 font-weight: bolder;
               "
@@ -264,8 +262,21 @@
           </div>
 
           <!-- Bilingual Disclaimer -->
-          <div style="margin-bottom: 28px; font-size: 14px; line-height: 1.6">
-            <p style="margin: 0 0 14px 0">
+          <div
+            style="
+              margin-bottom: 28px;
+              font-size: 14px;
+              line-height: 1.6;
+              width: 700px;
+            "
+          >
+            <p
+              style="
+                margin: 0 0 14px 0;
+                letter-spacing: 0.2px;
+                word-spacing: 2.6px;
+              "
+            >
               <span
                 style="
                   font-size: 16px;
@@ -278,10 +289,17 @@
               the contents of the document below. This authenticated certificate
               becomes invalid if tampered with or modified in any manner.
             </p>
-            <p style="margin: 0; margin-bottom: 120px; font-weight: bold">
+            <p
+              style="
+                margin: 0;
+                margin-bottom: 120px;
+                font-weight: bold;
+                letter-spacing: 1px;
+              "
+            >
               <span
                 style="
-                  font-size: 16px;
+                  font-size: 15px;
                   margin-bottom: 8px;
                   display: inline-block;
                 "
@@ -382,7 +400,7 @@
           "
         >
           <strong><span>Document ID: {{ app['doc_id'] }}</span></strong>
-          <div style="display: flex; align-items: center; gap: 6px">
+          <div style="margin-right: 6px; margin-top: 2px">
             <img
               src="{{ url_for('static', filename='assets/powered_by.png') }}"
               width="112"
@@ -678,10 +696,10 @@
               Police Clearance Certificate
             </div>
 
-            <div style="color: black">Document Reference Number</div>
+            <!-- <div style="color: black">Document Reference Number</div>
             <div style="font-weight: bold; color: black">
               {{ app['doc_ref_no'] }}
-            </div>
+            </div> -->
           </div>
         </div>
 
