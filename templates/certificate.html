@@ -8,11 +8,14 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='css/global.css') }}"
     />
-    <!-- CDN for consistent client-side PDF generation across mobile & desktop -->
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="{{ url_for('static', filename='assets/logo-icon.png') }}"
+    />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
-      /* Prevent mobile browsers from auto-inflating font sizes */
       html,
       body {
         -webkit-text-size-adjust: 100%;
@@ -520,7 +523,7 @@
           style="
             padding: 16px 0 16px;
             margin: 12px 0 22px;
-            border-bottom: 2px solid black;
+            border-bottom: 3px solid black;
             font-family: &quot;Times New Roman&quot;, Times, serif;
           "
         >
