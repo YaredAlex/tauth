@@ -10,10 +10,10 @@ git pull origin main
 echo "Installing dependencies..."
 ./venv/bin/pip install -r requirements.txt
 
-echo "Restarting Flask application..."
-sudo systemctl restart flaskapp
+echo "Restarting TAUTH application..."
+sudo systemctl restart tauth
 
 echo "Checking application status..."
-sudo systemctl is-active flaskapp
+sudo systemctl is-active tauth
 
 echo "Deployment completed successfully!"g
