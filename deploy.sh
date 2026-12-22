@@ -2,7 +2,7 @@
 
 set -e
 
-cd /var/www/flaskapp
+cd /var/www/tauth
 
 echo "Pulling latest changes..."
 git pull origin main
